@@ -42,4 +42,12 @@ export default {
 
     jsonMinifier(),
   ],
+  server: {
+    fs: {
+      allow: ['contrib'],
+    },
+  },
+  worker: {
+    format: 'es',
+  },
 } satisfies UserConfig;

@@ -150,6 +150,10 @@ export function deal(generator: Generator): Board {
   };
 }
 
+export function isFreshDeal(board: DeepReadonly<Board>): boolean {
+  return board.tableau.every((column, i) => column.length === (i < 4 ? 7 : 6));
+}
+
 export function applyMove(board: Board, ref: MovableCardRef, destination: MoveDestination): void {
   let cards: Card[];
   switch (ref.zone) {

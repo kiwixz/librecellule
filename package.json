@@ -1,12 +1,15 @@
 {
     "type": "module",
     "scripts": {
+        "predev": "sh contrib/solver/build.sh",
         "dev": "vite dev",
+        "prebuild": "sh contrib/solver/build.sh",
         "build": "vite build",
         "preview": "vite preview",
         "prepare": "svelte-kit sync || echo ''",
         "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
         "lint": "eslint .",
+        "pretest": "sh contrib/solver/build.sh",
         "test": "vitest run"
     },
     "devDependencies": {
@@ -28,6 +31,7 @@
         "html-minifier-terser": "^7.2.0",
         "json5": "^2.2.3",
         "lightningcss": "^1.33.0",
+        "llvm-runtime": "^23.1.5",
         "svelte": "^5.60.2",
         "svelte-check": "^4.8.0",
         "tailwindcss": "^4.3.5",
