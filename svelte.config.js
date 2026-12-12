@@ -13,7 +13,7 @@ function version() {
     return `${year}${month}${day}-${commit}`;
   }
   catch {
-    return Date.now().toString();
+    return undefined;
   }
 }
 
