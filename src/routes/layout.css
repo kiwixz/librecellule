@@ -13,6 +13,7 @@
   --color-base-100: #004f33;
   --color-base-200: #002a19;
   --color-base-300: #00190d;
+  --color-warning: #ffd353;
 }
 
 @theme {

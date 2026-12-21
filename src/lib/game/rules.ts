@@ -18,6 +18,10 @@ export function isTableauSequence(sequence: DeepReadonly<Card[]>): boolean {
   return true;
 }
 
+export function isFreshDeal(board: DeepReadonly<Board>): boolean {
+  return board.tableau.every((column, i) => column.length === (i < 4 ? 7 : 6));
+}
+
 export function isWon(board: DeepReadonly<Board>): boolean {
   return board.foundations.every(card => card?.rank === 12);
 }

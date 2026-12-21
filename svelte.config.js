@@ -26,9 +26,17 @@ export default {
     adapter: adapter({
       fallback: '404.html',
     }),
+    alias: {
+      $contrib: 'contrib',
+    },
     inlineStyleThreshold: Infinity,
     serviceWorker: {
       register: process.env.NODE_ENV !== 'development',
+    },
+    typescript: {
+      config: (config) => {
+        config.include.push('../contrib/**/*.ts');
+      },
     },
     version: {
       name: version(),
