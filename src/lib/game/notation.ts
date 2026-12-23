@@ -68,3 +68,13 @@ export function formatBoard(board: DeepReadonly<Board>): BoardNotation {
     tableau: formatTableau(board.tableau),
   };
 }
+
+export function parseSharedBoard(text: string): Board {
+  const [depots, foundations, ...tableau] = text.replaceAll('0', '_').split('-').map(pile => (pile.match(/..?/g) ?? []).join(' '));
+  return parseBoard({ depots, foundations, tableau: tableau as TableauNotation });
+}
+
+export function formatSharedBoard(board: DeepReadonly<Board>): string {
+  const { depots, foundations, tableau } = formatBoard(board);
+  return [depots, foundations, ...tableau].join('-').replaceAll(' ', '').replaceAll('_', '0');
+}

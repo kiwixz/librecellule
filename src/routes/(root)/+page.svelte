@@ -6,8 +6,10 @@
   import Share2 from '@lucide/svelte/icons/share-2';
   import Shuffle from '@lucide/svelte/icons/shuffle';
   import Settings from '@lucide/svelte/icons/settings';
+  import SquareKanban from '@lucide/svelte/icons/square-kanban';
   import Undo from '@lucide/svelte/icons/undo-2';
   import confetti from 'canvas-confetti';
+  import { formatSharedBoard } from '$lib/game/notation';
   import { isWon } from '$lib/game/rules';
   import game from '$lib/game/store.svelte';
   import { nextSeed } from '$lib/random';
@@ -58,8 +60,8 @@
     burst();
   }
 
-  async function share(): Promise<void> {
-    const url = new URL(resolve('/share/[seed=seed]', { seed: game.seed }), location.href).href;
+  async function share(board?: string): Promise<void> {
+    const url = new URL(resolve('/share/[seed=seed]/[[board=board]]', { seed: game.seed, board }), location.href).href;
 
     if (navigator.share) {
       try {
@@ -109,8 +111,13 @@
           </a>
         </li>
         <li>
-          <button onclick={share}>
-            <Share2 /> Share
+          <button onclick={() => share(formatSharedBoard(game.board))}>
+            <SquareKanban /> Share Board
+          </button>
+        </li>
+        <li>
+          <button onclick={() => share()}>
+            <Share2 /> Share Deal
           </button>
         </li>
         <li>

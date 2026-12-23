@@ -49,6 +49,13 @@ export class GameStore {
     });
   }
 
+  async open(game: Game): Promise<void> {
+    await this.#mutate((current) => {
+      current.seed = game.seed;
+      current.board = game.board;
+    });
+  }
+
   async move(ref: MovableCardRef, destination: MoveDestination): Promise<void> {
     await this.#mutate((game) => {
       applyMove(game.board, ref, destination);

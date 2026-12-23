@@ -1,6 +1,6 @@
 import fc from 'fast-check';
 import { expect, suite, test } from 'vitest';
-import { formatBoard, formatCard, formatCells, formatTableau, parseBoard, parseCard, parseCells, parseTableau } from '$lib/game/notation';
+import { formatBoard, formatCard, formatCells, formatSharedBoard, formatTableau, parseBoard, parseCard, parseCells, parseSharedBoard, parseTableau } from '$lib/game/notation';
 import * as arbitraries from './arbitraries';
 
 suite('notation', () => {
@@ -84,6 +84,20 @@ suite('notation', () => {
   test('formatted boards should parse back to the same board', () => {
     fc.assert(fc.property(arbitraries.board, (board) => {
       expect(parseBoard(formatBoard(board))).toEqual(board);
+    }));
+  });
+
+  test('shared boards should list the depots, the foundations and then the columns', () => {
+    expect(parseSharedBoard('002h00Qd-As00Kc00-KsQh----Jd--Tc-As')).toEqual(parseBoard({
+      depots: '__ 2h __ Qd',
+      foundations: 'As __ Kc __',
+      tableau: ['Ks Qh', '', '', '', 'Jd', '', 'Tc', 'As'],
+    }));
+  });
+
+  test('formatted shared boards should parse back to the same board', () => {
+    fc.assert(fc.property(arbitraries.board, (board) => {
+      expect(parseSharedBoard(formatSharedBoard(board))).toEqual(board);
     }));
   });
 });
